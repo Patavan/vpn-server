@@ -1,0 +1,46 @@
+{
+  "providers": [
+    {
+      "id": "privadovpn",
+      "name": "PrivadoVPN",
+      "setup": "https://support.privadovpn.com/",
+      "locations": "https://www.privadovpn.com/what-is-a-vpn/servers/",
+      "devices": [
+        "Windows",
+        "macOS",
+        "Android",
+        "iPhone/iPad",
+        "Fire TV",
+        "Android TV",
+        "Apple TV"
+      ]
+    },
+    {
+      "id": "windscribe",
+      "name": "Windscribe",
+      "setup": "https://windscribe.com/guides",
+      "locations": "https://windscribe.com/status",
+      "devices": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iPhone/iPad",
+        "Fire TV"
+      ]
+    },
+    {
+      "id": "proton-vpn",
+      "name": "Proton VPN",
+      "setup": "https://protonvpn.com/support",
+      "locations": "https://protonvpn.com/de/vpn-servers",
+      "devices": [
+        "Windows",
+        "macOS",
+        "Linux",
+        "Android",
+        "iPhone/iPad"
+      ]
+    }
+  ]
+}

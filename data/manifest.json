@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "providers": "providers.json",
+  "countries": [
+    {
+      "id": "DE",
+      "name": "Deutschland",
+      "path": "europe/de.json"
+    },
+    {
+      "id": "AT",
+      "name": "Österreich",
+      "path": "europe/at.json"
+    },
+    {
+      "id": "CH",
+      "name": "Schweiz",
+      "path": "europe/ch.json"
+    }
+  ]
+}
