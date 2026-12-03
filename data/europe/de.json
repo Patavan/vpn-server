@@ -1,0 +1,91 @@
+{
+  "country": "DE",
+  "offers": [
+    {
+      "providerID": "privadovpn",
+      "plan": "Free",
+      "cost": "free",
+      "monthlyData": {
+        "status": "limited",
+        "gb": 10
+      },
+      "limitations": "Standort im veröffentlichten Gratisangebot.",
+      "lastChecked": "2026-12-03",
+      "location": {
+        "country": "DE",
+        "city": null,
+        "kind": null,
+        "selectable": true
+      },
+      "sources": {
+        "plan": "https://www.privadovpn.com/de/freevpn/",
+        "locations": "https://www.privadovpn.com/de/freevpn/",
+        "setup": "https://support.privadovpn.com/"
+      },
+      "additionalDevices": [],
+      "playbackTest": {
+        "status": "notTested",
+        "originCountry": "FR",
+        "lastTested": null
+      }
+    },
+    {
+      "providerID": "windscribe",
+      "plan": "Free",
+      "cost": "free",
+      "monthlyData": {
+        "status": "limited",
+        "gb": 10,
+        "withoutConfirmedEmailGb": 2
+      },
+      "limitations": "10 GB mit bestätigter E-Mail, sonst 2 GB.",
+      "lastChecked": "2026-12-03",
+      "location": {
+        "country": "DE",
+        "city": null,
+        "kind": null,
+        "selectable": true
+      },
+      "sources": {
+        "plan": "https://windscribe.com/features/use-for-free",
+        "locations": "https://windscribe.com/features/use-for-free",
+        "setup": "https://windscribe.com/guides"
+      },
+      "additionalDevices": [],
+      "playbackTest": {
+        "status": "notTested",
+        "originCountry": "FR",
+        "lastTested": null
+      }
+    },
+    {
+      "providerID": "proton-vpn",
+      "plan": "Plus",
+      "cost": "paid",
+      "monthlyData": {
+        "status": "unlimited"
+      },
+      "limitations": "Bis zu zehn gleichzeitige Verbindungen. Streaming-Unterstützung laut Anbieter.",
+      "lastChecked": "2026-12-03",
+      "location": {
+        "country": "DE",
+        "city": null,
+        "kind": null,
+        "selectable": true
+      },
+      "sources": {
+        "plan": "https://protonvpn.com/support/proton-vpn-plans",
+        "locations": "https://protonvpn.com/vpn-servers/germany",
+        "setup": "https://protonvpn.com/support"
+      },
+      "additionalDevices": [
+        "Apple TV (tvOS 17+)"
+      ],
+      "playbackTest": {
+        "status": "notTested",
+        "originCountry": "FR",
+        "lastTested": null
+      }
+    }
+  ]
+}

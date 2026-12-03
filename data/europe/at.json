@@ -1,0 +1,61 @@
+{
+  "country": "AT",
+  "offers": [
+    {
+      "providerID": "proton-vpn",
+      "plan": "Plus",
+      "cost": "paid",
+      "monthlyData": {
+        "status": "unlimited"
+      },
+      "limitations": "Bis zu zehn gleichzeitige Verbindungen. Streaming-Unterstützung laut Anbieter.",
+      "lastChecked": "2026-12-03",
+      "location": {
+        "country": "AT",
+        "city": null,
+        "kind": null,
+        "selectable": true
+      },
+      "sources": {
+        "plan": "https://protonvpn.com/support/proton-vpn-plans",
+        "locations": "https://protonvpn.com/vpn-servers/austria",
+        "setup": "https://protonvpn.com/support"
+      },
+      "additionalDevices": [
+        "Apple TV (tvOS 17+)"
+      ],
+      "playbackTest": {
+        "status": "notTested",
+        "originCountry": "FR",
+        "lastTested": null
+      }
+    },
+    {
+      "providerID": "privadovpn",
+      "plan": "Premium",
+      "cost": "paid",
+      "monthlyData": {
+        "status": "unknown"
+      },
+      "limitations": "Wien steht in der Standortliste. Österreich steht nicht in der veröffentlichten Gratis-Länderliste.",
+      "lastChecked": "2026-12-03",
+      "location": {
+        "country": "AT",
+        "city": "Wien",
+        "kind": null,
+        "selectable": true
+      },
+      "sources": {
+        "plan": "https://www.privadovpn.com/",
+        "locations": "https://www.privadovpn.com/what-is-a-vpn/servers/",
+        "setup": "https://support.privadovpn.com/"
+      },
+      "additionalDevices": [],
+      "playbackTest": {
+        "status": "notTested",
+        "originCountry": "FR",
+        "lastTested": null
+      }
+    }
+  ]
+}
