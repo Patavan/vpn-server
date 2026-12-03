@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "revision",
+        "providers",
+        "countries"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "providers": {
+          "const": "providers.json"
+        },
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "path"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "path": {
+                "pattern": "^[a-z-]+/[a-z]{2}\\.json$",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "providers"
+      ],
+      "properties": {
+        "providers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "setup",
+              "locations",
+              "devices"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "setup": {
+                "type": "string",
+                "pattern": "^https://"
+              },
+              "locations": {
+                "type": "string",
+                "pattern": "^https://"
+              },
+              "devices": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "country",
+        "offers"
+      ],
+      "properties": {
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "offers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "providerID",
+              "plan",
+              "cost",
+              "monthlyData",
+              "limitations",
+              "lastChecked",
+              "location",
+              "sources",
+              "additionalDevices",
+              "playbackTest"
+            ],
+            "properties": {
+              "providerID": {
+                "type": "string",
+                "minLength": 1
+              },
+              "plan": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cost": {
+                "enum": [
+                  "free",
+                  "paid"
+                ]
+              },
+              "monthlyData": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "status"
+                    ],
+                    "properties": {
+                      "status": {
+                        "const": "unlimited"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "status"
+                    ],
+                    "properties": {
+                      "status": {
+                        "const": "unknown"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "status",
+                      "gb"
+                    ],
+                    "properties": {
+                      "status": {
+                        "const": "limited"
+                      },
+                      "gb": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "withoutConfirmedEmailGb": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "limitations": {
+                "type": "string",
+                "minLength": 1
+              },
+              "lastChecked": {
+                "type": "string",
+                "format": "date"
+              },
+              "location": {
+                "type": "object",
+                "required": [
+                  "country",
+                  "city",
+                  "kind",
+                  "selectable"
+                ],
+                "properties": {
+                  "country": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{2}$"
+                  },
+                  "city": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "kind": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "selectable": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "sources": {
+                "type": "object",
+                "required": [
+                  "plan",
+                  "locations",
+                  "setup"
+                ],
+                "properties": {
+                  "plan": {
+                    "type": "string",
+                    "pattern": "^https://"
+                  },
+                  "locations": {
+                    "type": "string",
+                    "pattern": "^https://"
+                  },
+                  "setup": {
+                    "type": "string",
+                    "pattern": "^https://"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "additionalDevices": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "playbackTest": {
+                "type": "object",
+                "required": [
+                  "status",
+                  "originCountry",
+                  "lastTested"
+                ],
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "notTested",
+                      "passed",
+                      "failed"
+                    ]
+                  },
+                  "originCountry": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{2}$"
+                  },
+                  "lastTested": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "format": "date"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}
